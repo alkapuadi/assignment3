@@ -1,9 +1,48 @@
 # Campus Pulse – Northbridge State Event Guide
 
-CSC 372 – Assignment 2: Layouts
+CSC 372 – Assignment 3: Event Handling
 Author: Arodi Kapuadi
 
-Live site: https://alkapuadi.github.io/assignment2/
+**Live site: https://alkapuadi.github.io/assignment3/**
+
+## Assignment 3: Save Events Feature
+
+This assignment adds JavaScript to the Campus Pulse site from Assignment 2.
+The layout, styling, and event cards are unchanged. The only HTML change is
+the deferred script import in `index.html`:
+
+```html
+<script src="js/main.js" defer></script>
+```
+
+### What it does
+
+- **Save Event buttons:** When the page loads (`DOMContentLoaded` listener),
+  `js/main.js` adds a **Save Event** button to every upcoming event card.
+- **Saving:** Clicking the button adds the `event-card--saved` class to the
+  card (a red border, warm background, glow, and a "Saved" badge), changes the
+  button text to **Remove Event**, and adds the event to the summary list.
+- **Removing:** Clicking the button again removes the class, resets the button
+  text to **Save Event**, and removes the event from the summary.
+- **Saved Events summary:** A "My Saved Events" section is built at the bottom
+  of the home page. It lists each saved event's name, date and time, and
+  location, shows a count, and shows a message when nothing is saved yet. The
+  list is rebuilt after every click, so it always updates live and keeps the
+  same order as the cards on the page.
+
+### Implementation notes
+
+- All JavaScript is in the external file `js/main.js`, loaded with `defer`.
+- No inline JavaScript (`onclick`) is used. Clicks and the page load are handled
+  with `addEventListener`.
+- Visual states are managed with `classList` (`add`, `toggle`, `contains`).
+- Every new element is made with `document.createElement` and added with
+  `append`. Text is set with `textContent`. `innerHTML` is never used.
+- New CSS rules for the new classes (`.save-button`, `.save-button--saved`,
+  `.event-card--saved`, `.saved-events`, `.saved-event`, `.is-hidden`, etc.)
+  are in section 11b of `css/styles.css`. No existing rules were changed.
+- Accessibility: each button has screen-reader-only text naming its event, and
+  the summary list is in an `aria-live` region so changes are announced.
 
 ## Project Description
 
@@ -28,11 +67,13 @@ text naming its event, so the link text stays meaningful.
 ## Project Structure
 
 ```
-assignment2/
+assignment3/
 ├── index.html
 ├── event.html
 ├── css/
 │   └── styles.css
+├── js/
+│   └── main.js
 ├── images/
 │   ├── hero-campus.svg
 │   ├── harvest-festival.svg
@@ -117,4 +158,5 @@ Every image has alt text describing what it shows.
   address are all fictional and were made up for this assignment.
 - **Reference:** The `.visually-hidden` utility class follows the common
   accessibility pattern described on MDN and The A11Y Project.
-- No CSS frameworks, component libraries, JavaScript, or templates were used.
+- No CSS frameworks, JavaScript libraries, or templates were used. The JavaScript
+  in `js/main.js` is plain (vanilla) JavaScript.
